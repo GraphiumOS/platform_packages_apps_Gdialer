@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle elevation shadow -->
+    <path
+        android:fillColor="#1A1B3B8C"
+        android:pathData="M54,31A25,25 0,1 1,54 81A25,25 0,1 1,54 31z" />
+
+    <!-- Elevated Crisp White Badge -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,29A25,25 0,1 1,54 79A25,25 0,1 1,54 29z" />
+
+    <!-- Soft Pastel Inner Ring -->
+    <path
+        android:fillColor="#FFD4DEF7"
+        android:pathData="M54,34A20,20 0,1 1,54 74A20,20 0,1 1,54 34z" />
+
+    <!-- Primary Indigo Phone Handset -->
+    <path
+        android:fillColor="#FF2B5CE6"
+        android:pathData="M43.2,40.4c1.3,-1.3 3.4,-1.2 4.5,0.2l3.4,4.2c1,1.2 0.9,3 -0.2,4.1l-2.1,2.1c1.6,3.1 4.1,5.6 7.2,7.2l2.1,-2.1c1.1,-1.1 2.9,-1.2 4.1,-0.2l4.2,3.4c1.4,1.1 1.5,3.2 0.2,4.5l-2.3,2.3c-1.8,1.8 -4.4,2.5 -6.9,1.7c-6.8,-2.1 -12.9,-8.2 -15,-15c-0.8,-2.5 -0.1,-5.1 1.7,-6.9L43.2,40.4z" />
+
+    <!-- Accent Signal Arcs -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M56,42 A10,10 0 0,1 66,52"
+        android:strokeColor="#FF5B82F6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M56,46.8 A5.2,5.2 0 0,1 61.2,52"
+        android:strokeColor="#FF1B3FA8"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+</vector>

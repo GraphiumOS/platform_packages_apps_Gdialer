@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- Not selecting: search by name or number, and sort the list. -->
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:iconTint="?attr/colorControlNormal"
+        android:title="@string/recordings_search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom|collapseActionView" />
+    <item
+        android:id="@+id/action_sort"
+        android:icon="@drawable/ic_sort"
+        android:iconTint="?attr/colorControlNormal"
+        android:title="@string/recordings_sort"
+        app:showAsAction="always" />
+    <!-- Selecting: select all, share and delete the selected. -->
+    <item
+        android:id="@+id/action_select_all"
+        android:icon="@drawable/ic_select_all"
+        android:iconTint="?attr/colorControlNormal"
+        android:title="@string/recordings_select_all"
+        android:visible="false"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_share_selected"
+        android:icon="@drawable/ic_share"
+        android:iconTint="?attr/colorControlNormal"
+        android:title="@string/recordings_share_selected"
+        android:visible="false"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_rename_selected"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:iconTint="?attr/colorControlNormal"
+        android:title="@string/action_rename_recording"
+        android:visible="false"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_delete_selected"
+        android:icon="@drawable/ic_delete"
+        android:iconTint="?attr/colorControlNormal"
+        android:title="@string/recordings_delete_selected"
+        android:visible="false"
+        app:showAsAction="always" />
+</menu>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.graphium.dialer">
+        <!-- Call recording: both sides of the call (the VOICE_CALL audio source). The dialer
+             role grants the rest of what the dialer needs (MANAGE_ONGOING_CALLS, call log,
+             phone), and the others are normal or runtime permissions. -->
+        <permission name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+    </privapp-permissions>
+</permissions>

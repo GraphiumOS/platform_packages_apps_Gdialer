@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CallControlButton">
+        <attr name="android:text" />
+        <attr name="android:src" />
+        <attr name="android:checkable" format="boolean" />
+    </declare-styleable>
+</resources>

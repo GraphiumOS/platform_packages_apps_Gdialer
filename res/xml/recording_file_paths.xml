@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Call recordings in BCR's default output directory (the app's external files directory),
+         shared from RecordingsActivity. Recordings in a chosen directory are shared by their
+         SAF URI. -->
+    <external-files-path name="recordings" path="." />
+</paths>
