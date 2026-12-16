@@ -269,12 +269,12 @@ fun DialerSettingsTab(
                         Icon(Icons.Rounded.BlurOn, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(12.dp))
                         Text("Background photo blur", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                        Text("$blurValue%", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Text(if (blurValue == 0) "Off" else "$blurValue", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     }
                     Slider(
                         value = blurValue.toFloat(),
                         onValueChange = { onBlurChanged(it.roundToInt()) },
-                        valueRange = 0f..100f,
+                        valueRange = 0f..50f,
                     )
                 }
             }

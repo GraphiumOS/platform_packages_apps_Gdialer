@@ -73,9 +73,9 @@ object DialerPrefs {
         prefs(context).edit().putInt(KEY_INCOMING_CONTROLS, controls).apply()
     }
 
-    fun getBlurValue(context: Context): Int = prefs(context).getInt(KEY_BLUR_VALUE, 30)
+    fun getBlurValue(context: Context): Int = prefs(context).getInt(KEY_BLUR_VALUE, 30).coerceIn(0, 50)
     fun setBlurValue(context: Context, blur: Int) {
-        prefs(context).edit().putInt(KEY_BLUR_VALUE, blur.coerceIn(0, 100)).apply()
+        prefs(context).edit().putInt(KEY_BLUR_VALUE, blur.coerceIn(0, 50)).apply()
     }
 
     fun getDefaultSimId(context: Context): Int = prefs(context).getInt(KEY_DEFAULT_SIM_ID, -1)

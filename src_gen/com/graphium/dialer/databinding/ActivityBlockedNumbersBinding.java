@@ -25,6 +25,9 @@ public final class ActivityBlockedNumbersBinding {
     public final com.google.android.material.button.MaterialButton btnAddFromContacts;
 
     @NonNull
+    public final android.widget.TextView tvBlockedCount;
+
+    @NonNull
     public final androidx.recyclerview.widget.RecyclerView rvBlockedNumbers;
 
     @NonNull
@@ -33,12 +36,13 @@ public final class ActivityBlockedNumbersBinding {
     @NonNull
     public final android.widget.TextView permissionNotice;
 
-    private ActivityBlockedNumbersBinding(@NonNull androidx.coordinatorlayout.widget.CoordinatorLayout rootView, @NonNull android.widget.LinearLayout contentLayout, @NonNull com.google.android.material.materialswitch.MaterialSwitch switchBlockUnknown, @NonNull com.google.android.material.button.MaterialButton btnAddNumber, @NonNull com.google.android.material.button.MaterialButton btnAddFromContacts, @NonNull androidx.recyclerview.widget.RecyclerView rvBlockedNumbers, @NonNull android.widget.TextView tvEmptyState, @NonNull android.widget.TextView permissionNotice) {
+    private ActivityBlockedNumbersBinding(@NonNull androidx.coordinatorlayout.widget.CoordinatorLayout rootView, @NonNull android.widget.LinearLayout contentLayout, @NonNull com.google.android.material.materialswitch.MaterialSwitch switchBlockUnknown, @NonNull com.google.android.material.button.MaterialButton btnAddNumber, @NonNull com.google.android.material.button.MaterialButton btnAddFromContacts, @NonNull android.widget.TextView tvBlockedCount, @NonNull androidx.recyclerview.widget.RecyclerView rvBlockedNumbers, @NonNull android.widget.TextView tvEmptyState, @NonNull android.widget.TextView permissionNotice) {
         this.rootView = rootView;
         this.contentLayout = contentLayout;
         this.switchBlockUnknown = switchBlockUnknown;
         this.btnAddNumber = btnAddNumber;
         this.btnAddFromContacts = btnAddFromContacts;
+        this.tvBlockedCount = tvBlockedCount;
         this.rvBlockedNumbers = rvBlockedNumbers;
         this.tvEmptyState = tvEmptyState;
         this.permissionNotice = permissionNotice;
@@ -86,6 +90,11 @@ public final class ActivityBlockedNumbersBinding {
             throw new NullPointerException("Missing required view with ID: "
                     + rootView.getResources().getResourceName(R.id.btn_add_from_contacts));
         }
+        android.widget.TextView tvBlockedCount = rootView.findViewById(R.id.tv_blocked_count);
+        if (tvBlockedCount == null) {
+            throw new NullPointerException("Missing required view with ID: "
+                    + rootView.getResources().getResourceName(R.id.tv_blocked_count));
+        }
         androidx.recyclerview.widget.RecyclerView rvBlockedNumbers = rootView.findViewById(R.id.rv_blocked_numbers);
         if (rvBlockedNumbers == null) {
             throw new NullPointerException("Missing required view with ID: "
@@ -101,6 +110,6 @@ public final class ActivityBlockedNumbersBinding {
             throw new NullPointerException("Missing required view with ID: "
                     + rootView.getResources().getResourceName(R.id.permission_notice));
         }
-        return new ActivityBlockedNumbersBinding((androidx.coordinatorlayout.widget.CoordinatorLayout) rootView, contentLayout, switchBlockUnknown, btnAddNumber, btnAddFromContacts, rvBlockedNumbers, tvEmptyState, permissionNotice);
+        return new ActivityBlockedNumbersBinding((androidx.coordinatorlayout.widget.CoordinatorLayout) rootView, contentLayout, switchBlockUnknown, btnAddNumber, btnAddFromContacts, tvBlockedCount, rvBlockedNumbers, tvEmptyState, permissionNotice);
     }
 }

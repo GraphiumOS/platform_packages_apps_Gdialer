@@ -110,7 +110,9 @@ object ContactHelper {
                 }
             }
 
-            // 2. Get Phone Numbers
+            // 2. Get Phone Numbers. The same number saved twice (with a space or a country code,
+            // or by two merged contacts) is shown once.
+            val seenPhones = HashSet<String>()
             context.contentResolver.query(
                 ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
                 null,
@@ -126,6 +128,8 @@ object ContactHelper {
                     val type = cursor.getInt(typeIdx)
                     val label = cursor.getString(labelIdx)
                     val labelStr = ContactsContract.CommonDataKinds.Phone.getTypeLabel(context.resources, type, label).toString()
+                    if (number.isNullOrBlank()) continue
+                    if (!seenPhones.add(PhoneNumbers.key(number) ?: number.trim())) continue
                     details.add(ContactDetail(number, labelStr, android.R.drawable.ic_menu_call, DetailType.PHONE))
                 }
             }

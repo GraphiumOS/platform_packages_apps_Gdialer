@@ -292,7 +292,7 @@ private fun ContactDetailsScreen(
             val recordingsCount = RecordingStore.forNumber(context, number).size
             val historyGroups = if (showHistory) {
                 val logs = CallLogHelper.fetchCallLogs(context, number)
-                groupCallLogItems(CallLogHelper.groupCallLogs(logs))
+                groupCallLogItems(CallLogHelper.groupCallLogs(logs, aggregate = false))
             } else emptyList()
 
             ContactDetailsUiState(

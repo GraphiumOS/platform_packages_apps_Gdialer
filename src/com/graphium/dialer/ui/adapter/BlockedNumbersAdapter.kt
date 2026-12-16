@@ -14,6 +14,7 @@ class BlockedNumbersAdapter(
 ) : RecyclerView.Adapter<BlockedNumbersAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val tvName: TextView = view.findViewById(R.id.tv_name)
         val tvNumber: TextView = view.findViewById(R.id.tv_number)
         val btnUnblock: MaterialButton = view.findViewById(R.id.btn_unblock)
     }
@@ -26,14 +27,21 @@ class BlockedNumbersAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val number = numbers[position]
+        // The contact's name when the number is saved, else the number alone.
+        val name = names[number]
+        holder.tvName.text = name ?: number
         holder.tvNumber.text = number
+        holder.tvNumber.visibility = if (name == null) View.GONE else View.VISIBLE
         holder.btnUnblock.setOnClickListener { onUnblockClick(number) }
     }
 
     override fun getItemCount() = numbers.size
 
-    fun updateData(newNumbers: List<String>) {
+    private var names: Map<String, String> = emptyMap()
+
+    fun updateData(newNumbers: List<String>, newNames: Map<String, String> = emptyMap()) {
         numbers = newNumbers
+        names = newNames
         notifyDataSetChanged()
     }
 }

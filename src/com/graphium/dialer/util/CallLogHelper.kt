@@ -147,7 +147,12 @@ object CallLogHelper {
         return contactDetailsMap
     }
 
-    fun groupCallLogs(logs: List<CallLogEntry>): List<CallLogItem> {
+    /**
+     * Groups [logs] under Today / Yesterday / Older. With [aggregate], consecutive calls of the
+     * same number and type become one entry with a count (the Recents list); without it every
+     * call is its own entry (the call history of a contact).
+     */
+    fun groupCallLogs(logs: List<CallLogEntry>, aggregate: Boolean = true): List<CallLogItem> {
         if (logs.isEmpty()) return emptyList()
 
         val groupedItems = mutableListOf<CallLogItem>()
@@ -162,7 +167,7 @@ object CallLogHelper {
                 else -> "Older"
             }
 
-            if (aggregatedLogs.isNotEmpty()) {
+            if (aggregate && aggregatedLogs.isNotEmpty()) {
                 val last = aggregatedLogs.last()
                 val lastCategory = when {
                     android.text.format.DateUtils.isToday(last.date) -> "Today"

@@ -323,7 +323,7 @@ class ConfigurationsFragment : Fragment() {
 
         // Blur Slider
         val blurSlider = view.findViewById<Slider>(R.id.blur_slider)
-        blurSlider.value = prefs.getInt(KEY_BLUR_VALUE, 30).toFloat()
+        blurSlider.value = prefs.getInt(KEY_BLUR_VALUE, 30).coerceIn(0, 50).toFloat()
         blurSlider.addOnChangeListener { _, value, fromUser ->
             if (fromUser) {
                 prefs.edit().putInt(KEY_BLUR_VALUE, value.toInt()).apply()

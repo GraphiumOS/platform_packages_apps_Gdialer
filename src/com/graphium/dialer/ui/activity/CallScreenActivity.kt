@@ -209,6 +209,9 @@ class CallScreenActivity : AppCompatActivity() {
                     !uiState.isIncoming &&
                     uiState.audioRoute == CallAudioState.ROUTE_EARPIECE
                 if (shouldHoldProximity) {
+                    // Wait 2 s so the screen does not go dark right after dialing.
+                    // The effect restarts when the state changes, which cancels the wait.
+                    kotlinx.coroutines.delay(PROXIMITY_DELAY_MS)
                     enableProximitySensor()
                 } else {
                     disableProximitySensor()
@@ -280,6 +283,7 @@ class CallScreenActivity : AppCompatActivity() {
 
     companion object {
         const val PREFS_NAME = "dialer_prefs"
+        private const val PROXIMITY_DELAY_MS = 2000L
 
         /** The call screen is on screen: the call notification must not also pop up. */
         @Volatile
@@ -405,7 +409,7 @@ private fun CallScreenContent(
         // 1. Background layer according to call screen style
         when {
             isPhotoStyle && photoBitmap != null -> {
-                val blurDp = (blurValue / 2f).dp
+                val blurDp = blurValue.dp
                 Image(
                     bitmap = photoBitmap,
                     contentDescription = null,

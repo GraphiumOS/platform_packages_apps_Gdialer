@@ -2,8 +2,8 @@
 <manifest package="com.graphium.dialer"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:versionCode="261214001"
-    android:versionName="1.0.0">
+    android:versionCode="261216001"
+    android:versionName="1.0.2">
 
     <uses-feature
         android:name="android.hardware.telephony"
@@ -139,7 +139,7 @@
 
         <activity
             android:name=".ui.activity.BlockedNumbersActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/title_blocked_numbers"
             android:theme="@style/Theme.Dialer" />
 

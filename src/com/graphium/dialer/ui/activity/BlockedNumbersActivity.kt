@@ -146,8 +146,13 @@ class BlockedNumbersActivity : AppCompatActivity() {
                 blockedNumbers.add(it.getString(index))
             }
         }
-        adapter.updateData(blockedNumbers)
+        val names = blockedNumbers.mapNotNull { n ->
+            ContactHelper.getContactName(this, n)?.takeIf { it.isNotBlank() }?.let { n to it }
+        }.toMap()
+        adapter.updateData(blockedNumbers, names)
         binding.tvEmptyState.isVisible = blockedNumbers.isEmpty()
+        binding.tvBlockedCount.text =
+            if (blockedNumbers.isEmpty()) "Blocked numbers" else "Blocked numbers (${blockedNumbers.size})"
     }
 
     private fun showAddNumberDialog() {

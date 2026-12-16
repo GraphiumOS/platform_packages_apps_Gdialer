@@ -31,6 +31,8 @@ class Notifications(
 ) {
     companion object {
         /** Gdialer's recordings player (see its RecordingsActivity). */
+        /** Gdialer's call screen, opened by the ongoing recording notification. */
+        const val CALL_SCREEN_ACTIVITY = "com.graphium.dialer.ui.activity.CallScreenActivity"
         const val PLAYER_ACTIVITY = "com.graphium.dialer.ui.activity.RecordingsActivity"
         const val EXTRA_PLAY_URI = "play_uri"
         const val EXTRA_NOTIFICATION_ID = "notification_id"
@@ -217,15 +219,21 @@ class Notifications(
         actions: List<Pair<Int, Intent>>,
         subject: String? = null,
     ): Notification {
-        val notificationIntent = Intent(context, SettingsActivity::class.java)
+        // Gdialer: tapping the ongoing notification opens the call screen.
+        val notificationIntent = Intent().apply {
+            setClassName(context.packageName, CALL_SCREEN_ACTIVITY)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        }
         val pendingIntent = PendingIntent.getActivity(
             context, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE
         )
 
         return Notification.Builder(context, recordingChannelId()).run {
             setContentTitle(titleWith(context.getText(titleResId), subject))
-            // With the caller shown, no text: just the actions.
-            if (message != null && subject.isNullOrBlank()) {
+            // The caller's name or number is the title and the recording state is the text.
+            if (!subject.isNullOrBlank()) {
+                setContentText(context.getText(titleResId))
+            } else if (message != null) {
                 setContentText(message)
                 style = Notification.BigTextStyle()
             }
@@ -315,9 +323,12 @@ class Notifications(
                 }
             }
 
-            setContentTitle(titleWith(context.getString(title), subject))
-            if (text.isNotBlank()) {
-                setContentText(text)
+            // The status is the title ("Call recording completed"), the caller the first line.
+            val fullText = listOfNotNull(subject?.takeIf { it.isNotBlank() }, text.takeIf { it.isNotBlank() })
+                .joinToString("\n\n")
+            setContentTitle(context.getString(title))
+            if (fullText.isNotBlank()) {
+                setContentText(fullText)
                 style = Notification.BigTextStyle()
             }
             setSmallIcon(R.drawable.ic_launcher_quick_settings)
