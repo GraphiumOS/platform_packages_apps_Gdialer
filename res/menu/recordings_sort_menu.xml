@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- One of them is ticked: the order of the list. -->
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/sort_newest"
+            android:title="@string/recordings_sort_newest" />
+        <item
+            android:id="@+id/sort_oldest"
+            android:title="@string/recordings_sort_oldest" />
+        <item
+            android:id="@+id/sort_name"
+            android:title="@string/recordings_sort_name" />
+        <item
+            android:id="@+id/sort_longest"
+            android:title="@string/recordings_sort_longest" />
+        <item
+            android:id="@+id/sort_shortest"
+            android:title="@string/recordings_sort_shortest" />
+    </group>
+</menu>

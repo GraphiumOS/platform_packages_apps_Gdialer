@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="sort_by_entries">
+        <item>First name</item>
+        <item>Surname</item>
+    </string-array>
+    <string-array name="sort_by_values">
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="name_format_entries">
+        <item>First name first</item>
+        <item>Surname first</item>
+    </string-array>
+    <string-array name="name_format_values">
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+</resources>

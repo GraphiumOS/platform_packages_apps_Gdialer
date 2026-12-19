@@ -1,0 +1,70 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Dialer" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/md_theme_light_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
+        <item name="colorSecondary">@color/md_theme_light_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary</item>
+        <item name="colorTertiary">@color/md_theme_light_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary</item>
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer</item>
+        <item name="colorOutline">@color/md_theme_light_outline</item>
+        <item name="colorOutlineVariant">@color/md_theme_light_outlineVariant</item>
+        <item name="colorSurfaceContainer">@color/md_theme_light_surfaceVariant</item>
+        <item name="colorSurfaceContainerHigh">#F0EAF2</item>
+    </style>
+
+    <style name="Theme.Dialer" parent="Base.Theme.Dialer" />
+
+
+    <style name="Widget.App.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_background_color</item>
+        <item name="chipStrokeColor">@color/chip_stroke_color</item>
+        <item name="android:textColor">@color/chip_text_color</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Dialer.Medium</item>
+    </style>
+
+    <style name="Widget.App.Chip.Filter.Start" parent="Widget.App.Chip.Filter">
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Chip.Start</item>
+    </style>
+
+    <style name="Widget.App.Chip.Filter.Middle" parent="Widget.App.Chip.Filter">
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Chip.Middle</item>
+    </style>
+
+    <style name="Widget.App.Chip.Filter.End" parent="Widget.App.Chip.Filter">
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Chip.End</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Chip.Start" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSizeTopLeft">50%</item>
+        <item name="cornerSizeBottomLeft">50%</item>
+        <item name="cornerSizeTopRight">5dp</item>
+        <item name="cornerSizeBottomRight">5dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Chip.Middle" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSize">5dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Chip.End" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSizeTopLeft">5dp</item>
+        <item name="cornerSizeBottomLeft">5dp</item>
+        <item name="cornerSizeTopRight">50%</item>
+        <item name="cornerSizeBottomRight">50%</item>
+    </style>
+
+    <style name="ShapeAppearance.Dialer.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearance.Dialer.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">50%</item>
+    </style>
+
+
+</resources>

@@ -1,0 +1,17 @@
+BCR's call recording engine in Gdialer.
+
+A copy of packages/apps/BasicCallRecorder (Basic Call Recorder, https://github.com/chenxiaolong/BCR,
+GPL-3.0-only): recording (RecorderThread), formats, output directory, filename templates, record
+rules, minimum duration, retention, metadata files, notifications, settings and direct boot
+migration. Gdialer's call recording is BCR's.
+
+Left out: BCR's InCallService (RecorderInCallService), replaced by RecorderController, which runs
+BCR's logic inside Gdialer's InCallService; the launcher, quick settings tile, dialer secret code,
+root helpers (standalone/) and the recordings list/player of the BCR app.
+
+Changed: BuildConfig (src_gen) and provider_authority (res/values/generated.xml) are Gdialer's,
+the launcher icon setting is hidden and BCR's playback notification channel isn't created.
+
+Keep in step with packages/apps/BasicCallRecorder when BCR is updated.
+
+Licensing: this code is GPL-3.0-only, and Gdialer, which includes it, is a GPL-3.0 work.

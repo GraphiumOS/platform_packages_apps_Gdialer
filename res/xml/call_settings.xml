@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <SwitchPreferenceCompat
+        android:key="call_waiting"
+        android:title="Call Waiting"
+        android:summary="Allow or disallow notification of incoming calls when you are on another call."
+        android:defaultValue="false" />
+
+    <Preference
+        android:key="call_forwarding"
+        android:title="Call Forwarding"
+        android:summary="Forward calls to another number." />
+
+</PreferenceScreen>

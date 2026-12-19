@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="Display Options">
+        <ListPreference
+            android:defaultValue="1"
+            android:entries="@array/sort_by_entries"
+            android:entryValues="@array/sort_by_values"
+            android:key="sort_by"
+            android:title="Sort by" />
+        <ListPreference
+            android:defaultValue="1"
+            android:entries="@array/name_format_entries"
+            android:entryValues="@array/name_format_values"
+            android:key="name_format"
+            android:title="Name format" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/title_call_recording">
+        <SwitchPreferenceCompat
+            android:key="auto_record_calls"
+            android:persistent="false"
+            android:summary="@string/pref_auto_record_summary"
+            android:title="@string/pref_auto_record_title" />
+        <Preference
+            android:key="recording_folder"
+            android:title="@string/pref_recording_folder_title" />
+        <Preference
+            android:key="recording_format"
+            android:title="@string/pref_recording_format_title" />
+        <Preference
+            android:key="call_recording_settings"
+            android:summary="@string/pref_call_recording_summary"
+            android:title="@string/title_call_recording_settings" />
+        <Preference
+            android:key="call_recordings"
+            android:summary="@string/pref_open_recordings_summary"
+            android:title="@string/title_recordings" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Call Settings">
+        <Preference
+            android:key="call_waiting_settings"
+            android:title="Call Waiting" />
+        <Preference
+            android:key="call_forwarding_settings"
+            android:title="Call Forwarding" />
+        <Preference
+            android:key="blocked_numbers"
+            android:title="Blocked numbers"
+            android:summary="Manage blocked contacts and unknown numbers" />
+        <SeekBarPreference
+            android:defaultValue="30"
+            android:key="call_screen_blur_value"
+            android:max="100"
+            android:title="Background Photo Blur"
+            app:min="0"
+            app:showSeekBarValue="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

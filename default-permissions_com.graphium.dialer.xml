@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Granted on first boot: what call recording (BCR's engine) requires, so that auto record works
+     without asking. The user can revoke them. -->
+<exceptions>
+    <exception package="com.graphium.dialer">
+        <permission name="android.permission.RECORD_AUDIO" fixed="false" />
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="false" />
+    </exception>
+</exceptions>
